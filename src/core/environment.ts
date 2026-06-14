@@ -36,10 +36,15 @@ export const createDefaultEnvironment = (): Environment => {
           stdio: options?.inherit ? "inherit" : ["ignore", "pipe", "pipe"],
         })
         let stdout = ""
+        let settled = false
         child.stdout?.on("data", (chunk) => {
           stdout += chunk
         })
         const fail = () => {
+          if (settled) {
+            return
+          }
+          settled = true
           errors.push(
             `Command "${command} ${args.join(" ")}" did not run successfully. Please run it manually in your project.`
           )
@@ -47,7 +52,11 @@ export const createDefaultEnvironment = (): Environment => {
         }
         child.on("error", fail)
         child.on("close", (code) => {
+          if (settled) {
+            return
+          }
           if (code === 0) {
+            settled = true
             resolve({ stdout })
           } else {
             fail()
@@ -66,8 +75,12 @@ export const createDefaultEnvironment = (): Environment => {
       await writeFile(filePath, contents)
     },
     writeFileBase64: async (filePath: string, base64Contents: string) => {
+      const buffer = getBinaryFile(base64Contents)
+      if (buffer === null) {
+        throw new Error("Expected base64-encoded content")
+      }
       await mkdir(path.dirname(filePath), { recursive: true })
-      await writeFile(filePath, getBinaryFile(base64Contents) as Buffer)
+      await writeFile(filePath, buffer)
     },
 
     ...NOOP_UI,
