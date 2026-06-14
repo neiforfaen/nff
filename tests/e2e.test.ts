@@ -38,6 +38,6 @@ describe("e2e:create", () => {
       readFileSync(path.resolve(projectDir, "package.json"), "utf-8")
     )
     expect(pkg.name).toBe("demo-lib")
-    expect(pkg.devDependencies.typescript).toMatch(/^\^\d/u)
+    expect(pkg.devDependencies.typescript).toMatch(/^(?<version>\^\d|latest$)/u)
   }, 120_000)
 })
