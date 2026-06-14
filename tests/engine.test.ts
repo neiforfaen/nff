@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 
 import { createApp } from "../src/core/engine"
-import { createMemoryEnvironment } from "../src/core/environment"
+import { createMemoryEnvironment } from "../src/core/memory-environment"
 import { getPresetById } from "../src/core/presets"
 import type { Options } from "../src/types"
 

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 
-import { createMemoryEnvironment } from "../src/core/environment"
+import { createMemoryEnvironment } from "../src/core/memory-environment"
 
 describe("environment:createMemoryEnvironment", () => {
   it("captures written files in the output after finishRun", async () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest"
 
-import { createMemoryEnvironment } from "../src/core/environment"
 import { setupGit } from "../src/core/git"
+import { createMemoryEnvironment } from "../src/core/memory-environment"
 
 describe("git:setupGit", () => {
   it("runs git init in the target directory", async () => {
