@@ -1,0 +1,5 @@
+pre-commit:
+  jobs:
+    - run: pnpm check
+      glob: "*.{js,ts,jsx,tsx,json,jsonc,md}"
+      stage_fixed: true

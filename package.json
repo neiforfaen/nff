@@ -1,0 +1,52 @@
+{
+  "name": "nff",
+  "version": "1.0.0",
+  "description": "Highly opinionated project scaffolding CLI.",
+  "bugs": {
+    "url": "https://github.com/neiforfaen/nff/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neiforfaen/nff"
+  },
+  "bin": {
+    "nffx": "dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "check": "ultracite check",
+    "fix": "ultracite fix",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.5.1",
+    "commander": "^15.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "lefthook": "^2.1.9",
+    "oxfmt": "^0.54.0",
+    "oxlint": "^1.69.0",
+    "oxlint-tsgolint": "^0.23.0",
+    "tsdown": "^0.22.2",
+    "typescript": "6.0.3",
+    "ultracite": "7.8.3",
+    "vitest": "^4.1.8"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.5.2",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
