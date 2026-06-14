@@ -3,5 +3,7 @@ import core from "ultracite/oxlint/core"
 
 export default defineConfig({
   extends: [core],
-  ignorePatterns: [...(core.ignorePatterns ?? []), "templates/**"],
+  // templates/ are intentionally linted by oxlint (its ignorePatterns don't
+  // exclude them); keep template .ts files ultracite-clean.
+  ignorePatterns: core.ignorePatterns ?? [],
 })
