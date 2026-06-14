@@ -94,6 +94,11 @@ const promptForOptions = async (cli: CliOptions): Promise<Options> => {
     throw new Error("Project name or target directory is required")
   }
 
+  const { valid, error } = validateProjectName(location.projectName)
+  if (!valid) {
+    throw new Error(error)
+  }
+
   const presetDef = getPresetById(preset)
   if (!presetDef) {
     throw new Error(`Unknown preset "${preset}"`)
