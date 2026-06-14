@@ -13,7 +13,8 @@
     "nffx": "dist/bin.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "templates"
   ],
   "type": "module",
   "main": "index.js",
@@ -26,11 +27,15 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.5.1",
-    "commander": "^15.0.0"
+    "commander": "^15.0.0",
+    "ejs": "^6.0.1",
+    "picocolors": "^1.1.1"
   },
   "devDependencies": {
+    "@types/ejs": "^3.1.5",
     "@types/node": "^25.9.3",
     "lefthook": "^2.1.9",
+    "memfs": "^4.57.7",
     "oxfmt": "^0.54.0",
     "oxlint": "^1.69.0",
     "oxlint-tsgolint": "^0.23.0",
