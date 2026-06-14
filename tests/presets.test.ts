@@ -38,4 +38,14 @@ describe("presets:registry", () => {
     expect(files).toContain("README.md.ejs")
     expect(files).not.toContain("package.json")
   })
+
+  it("lists ts-cli files including the bin entry", async () => {
+    const preset = getPresetById("ts-cli")
+    if (!preset) {
+      throw new Error("ts-cli preset not found")
+    }
+    const bundle = presetToBundle(preset)
+    const files = await bundle.getFiles()
+    expect(files).toContain("src/bin.ts")
+  })
 })
