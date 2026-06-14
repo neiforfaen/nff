@@ -48,4 +48,14 @@ describe("presets:registry", () => {
     const files = await bundle.getFiles()
     expect(files).toContain("src/bin.ts")
   })
+
+  it("lists node-service files including the entrypoint", async () => {
+    const preset = getPresetById("node-service")
+    if (!preset) {
+      throw new Error("node-service preset not found")
+    }
+    const bundle = presetToBundle(preset)
+    const files = await bundle.getFiles()
+    expect(files).toContain("src/index.ts")
+  })
 })
